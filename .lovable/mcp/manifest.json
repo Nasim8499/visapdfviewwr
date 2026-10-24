@@ -90,6 +90,7 @@
             "country_slug": {
               "type": "string",
               "enum": [
+                "Turkey",
                 "Australia",
                 "Serbia",
                 "Singapore",
