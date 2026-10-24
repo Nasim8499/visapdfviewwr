@@ -10,6 +10,8 @@ import {
   photoUrl,
 } from "@/lib/visa-data";
 import { PdfViewer } from "@/components/PdfViewer";
+import { FormAutofill } from "@/components/FormAutofill";
+import { COUNTRY_FORMS, formUrl, filledSampleUrl, type VisaForm } from "@/lib/visa-forms";
 import globeImg from "@/assets/hero-globe.png";
 
 export const Route = createFileRoute("/")({
@@ -223,6 +225,9 @@ function Dashboard() {
 }
 
 function CountrySheet({ country, onClose, onPreview }: { country: Country; onClose: () => void; onPreview: (d: DocType) => void }) {
+  const forms = COUNTRY_FORMS[country.slug] ?? [];
+  const [view, setView] = useState<{ url: string; title: string } | null>(null);
+  const [fill, setFill] = useState<VisaForm | null>(null);
   return (
     <div className="fixed inset-0 z-40 flex items-end justify-center bg-navy/50 backdrop-blur-sm" onClick={onClose} role="dialog" aria-modal="true" aria-label={`${country.name} documents`}>
       <div className="max-h-[88dvh] w-full max-w-md overflow-y-auto rounded-t-3xl bg-background pb-[calc(env(safe-area-inset-bottom)+1rem)]" onClick={(e) => e.stopPropagation()}>
@@ -241,7 +246,7 @@ function CountrySheet({ country, onClose, onPreview }: { country: Country; onClo
           </div>
         </div>
         <ul className="space-y-2.5 px-5 pt-4">
-          {DOC_TYPES.map((d) => (
+          {(country.standardDocs === false ? [] : DOC_TYPES).map((d) => (
             <li key={d.key} className="flex items-center gap-3 rounded-2xl border bg-card p-3 shadow-soft">
               <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-muted text-blue">
                 <Icon d={I.doc} />
@@ -262,6 +267,42 @@ function CountrySheet({ country, onClose, onPreview }: { country: Country; onClo
             </li>
           ))}
         </ul>
+        {forms.length > 0 && (
+          <div className="px-5 pt-5">
+            <h3 className="mb-2 text-sm font-extrabold text-navy">Official Forms · Auto-fill ({forms.length})</h3>
+            <ul className="space-y-2.5">
+              {forms.map((f) => (
+                <li key={f.file} className="rounded-2xl border bg-card p-3 shadow-soft">
+                  <div className="flex items-start gap-3">
+                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-muted text-sm font-extrabold text-blue">{f.no}</span>
+                    <div className="min-w-0 flex-1">
+                      <p className="text-sm font-semibold leading-snug text-navy">{f.title}</p>
+                      <p className="truncate text-[0.68rem] text-muted-foreground">{f.file}</p>
+                    </div>
+                  </div>
+                  <div className="mt-2.5 grid grid-cols-4 gap-1.5 text-[0.7rem] font-bold">
+                    <button onClick={() => setView({ url: formUrl(f.file), title: f.title })} className="rounded-lg bg-muted py-2 text-navy">Preview</button>
+                    <a href={formUrl(f.file)} download={f.file} className="rounded-lg bg-muted py-2 text-center text-navy">Blank</a>
+                    <button onClick={() => setView({ url: filledSampleUrl(f.file), title: `${f.title} (sample)` })} className="rounded-lg bg-muted py-2 text-navy">Sample</button>
+                    <button onClick={() => setFill(f)} className="gradient-blue rounded-lg py-2 text-card shadow-glow">Auto-fill</button>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {view && (
+          <div className="fixed inset-0 z-50 flex flex-col bg-card" role="dialog" aria-modal="true" aria-label={view.title}>
+            <div className="flex items-center gap-3 border-b px-4 py-3 pt-[calc(env(safe-area-inset-top)+0.75rem)]">
+              <p className="min-w-0 flex-1 truncate text-sm font-bold text-navy">{view.title}</p>
+              <button onClick={() => setView(null)} className="grid h-9 w-9 place-items-center rounded-full bg-muted text-navy" aria-label="Close preview">
+                <Icon d={I.x} className="h-4 w-4" />
+              </button>
+            </div>
+            <div className="relative flex-1 overflow-hidden bg-viewer"><PdfViewer url={view.url} /></div>
+          </div>
+        )}
+        {fill && <FormAutofill form={fill} countryName={country.name} onClose={() => setFill(null)} />}
       </div>
     </div>
   );
