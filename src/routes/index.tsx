@@ -241,7 +241,7 @@ function CountrySheet({ country, onClose, onPreview }: { country: Country; onClo
             <img src={flagUrl(country.slug)} alt="" className="h-12 w-12 rounded-full border-[3px] border-card object-cover shadow-soft" />
             <div>
               <h2 className="text-2xl font-extrabold text-navy">{country.name}</h2>
-              <p className="text-xs text-muted-foreground">{country.region} · {DOC_TYPES.length} documents</p>
+              <p className="text-xs text-muted-foreground">{country.region} · {(country.standardDocs === false ? 0 : DOC_TYPES.length) + forms.length} documents</p>
             </div>
           </div>
         </div>
