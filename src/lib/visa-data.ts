@@ -22,9 +22,12 @@ export interface Country {
   slug: string; // file slug e.g. New_Zealand
   region: string;
   updated: string;
+  /** false when only official fillable forms exist (no standard 7 documents) */
+  standardDocs?: boolean;
 }
 
 export const COUNTRIES: Country[] = [
+  { name: "Turkey", slug: "Turkey", region: "Europe", updated: "22 Oct 2026", standardDocs: false },
   { name: "Australia", slug: "Australia", region: "Oceania", updated: "08 Oct 2026" },
   { name: "Serbia", slug: "Serbia", region: "Europe", updated: "07 Oct 2026" },
   { name: "Singapore", slug: "Singapore", region: "Asia", updated: "06 Oct 2026" },
