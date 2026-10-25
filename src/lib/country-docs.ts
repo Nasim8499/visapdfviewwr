@@ -9,8 +9,13 @@ export type CountryDoc = {
   created_at: string;
 };
 
-export function countryDocUrl(path: string) {
-  return supabase.storage.from("country-docs").getPublicUrl(path).data.publicUrl;
+export async function countryDocUrl(path: string): Promise<string | null> {
+  const { data, error } = await supabase.storage.from("country-docs").createSignedUrl(path, 3600);
+  if (error || !data?.signedUrl) {
+    console.error("signed url", error);
+    return null;
+  }
+  return data.signedUrl;
 }
 
 export async function listCountryDocs(slug: string): Promise<CountryDoc[]> {
@@ -50,7 +55,8 @@ export async function deleteCountryDoc(doc: CountryDoc) {
 }
 
 export async function downloadCountryDoc(doc: CountryDoc) {
-  const url = countryDocUrl(doc.storage_path);
+  const url = await countryDocUrl(doc.storage_path);
+  if (!url) return;
   try {
     const res = await fetch(url);
     if (!res.ok) throw new Error(String(res.status));
