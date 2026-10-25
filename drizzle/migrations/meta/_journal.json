@@ -22,6 +22,13 @@
       "when": 1792201404975,
       "tag": "0002_case_dob_nationality",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1792897196309,
+      "tag": "0003_roles_and_country_docs",
+      "breakpoints": true
     }
   ]
 }
