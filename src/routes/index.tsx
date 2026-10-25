@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   COUNTRIES,
   DOC_TYPES,
@@ -12,6 +12,15 @@ import {
 import { PdfViewer } from "@/components/PdfViewer";
 import { FormAutofill } from "@/components/FormAutofill";
 import { COUNTRY_FORMS, formUrl, filledSampleUrl, type VisaForm } from "@/lib/visa-forms";
+import { useRole } from "@/lib/use-role";
+import {
+  countryDocUrl,
+  deleteCountryDoc,
+  downloadCountryDoc,
+  listCountryDocs,
+  uploadCountryDoc,
+  type CountryDoc,
+} from "@/lib/country-docs";
 import globeImg from "@/assets/hero-globe.png";
 
 export const Route = createFileRoute("/")({
@@ -77,6 +86,7 @@ const I = {
 };
 
 function Dashboard() {
+  const { isAdmin } = useRole();
   const [query, setQuery] = useState("");
   const [country, setCountry] = useState<Country | null>(null);
   const [preview, setPreview] = useState<{ country: Country; doc: DocType } | null>(null);
@@ -114,6 +124,9 @@ function Dashboard() {
           <button className="grid h-12 w-12 place-items-center rounded-full bg-muted text-navy" aria-label="Profile">
             <Icon d={I.user} className="h-6 w-6" />
           </button>
+          {isAdmin && (
+            <span className="gradient-blue rounded-full px-2.5 py-1 text-[0.6rem] font-extrabold tracking-wide text-card shadow-glow">ADMIN</span>
+          )}
         </header>
 
         {/* Search */}
@@ -228,6 +241,45 @@ function CountrySheet({ country, onClose, onPreview }: { country: Country; onClo
   const forms = COUNTRY_FORMS[country.slug] ?? [];
   const [view, setView] = useState<{ url: string; title: string } | null>(null);
   const [fill, setFill] = useState<VisaForm | null>(null);
+  const { isAdmin } = useRole();
+  const [extra, setExtra] = useState<CountryDoc[] | null>(null);
+  const [adding, setAdding] = useState(false);
+  const [addErr, setAddErr] = useState<string | null>(null);
+
+  useEffect(() => {
+    listCountryDocs(country.slug).then(setExtra);
+  }, [country.slug]);
+
+  async function addPdf(file: File | undefined) {
+    if (!file) return;
+    if (file.type !== "application/pdf") return setAddErr("শুধু PDF ফাইল আপলোড করুন।");
+    if (file.size > 20 * 1024 * 1024) return setAddErr("ফাইল ২০ MB-এর বড়।");
+    const title = file.name.replace(/\.pdf$/i, "").replace(/[_-]+/g, " ");
+    setAdding(true);
+    setAddErr(null);
+    try {
+      const row = await uploadCountryDoc(country.slug, title, file, file.name);
+      setExtra((x) => [row, ...(x ?? [])]);
+    } catch (e) {
+      setAddErr((e as Error).message);
+    }
+    setAdding(false);
+  }
+
+  async function previewDoc(d: CountryDoc) {
+    const url = await countryDocUrl(d.storage_path);
+    if (url) setView({ url, title: d.title });
+  }
+
+  async function removeDoc(d: CountryDoc) {
+    if (!confirm(`Delete "${d.title}"?`)) return;
+    try {
+      await deleteCountryDoc(d);
+      setExtra((x) => (x ?? []).filter((y) => y.id !== d.id));
+    } catch (e) {
+      setAddErr((e as Error).message);
+    }
+  }
   return (
     <div className="fixed inset-0 z-40 flex items-end justify-center bg-navy/50 backdrop-blur-sm" onClick={onClose} role="dialog" aria-modal="true" aria-label={`${country.name} documents`}>
       <div className="max-h-[88dvh] w-full max-w-md overflow-y-auto rounded-t-3xl bg-background pb-[calc(env(safe-area-inset-bottom)+1rem)]" onClick={(e) => e.stopPropagation()}>
@@ -241,7 +293,7 @@ function CountrySheet({ country, onClose, onPreview }: { country: Country; onClo
             <img src={flagUrl(country.slug)} alt="" className="h-12 w-12 rounded-full border-[3px] border-card object-cover shadow-soft" />
             <div>
               <h2 className="text-2xl font-extrabold text-navy">{country.name}</h2>
-              <p className="text-xs text-muted-foreground">{country.region} · {(country.standardDocs === false ? 0 : DOC_TYPES.length) + forms.length} documents</p>
+              <p className="text-xs text-muted-foreground">{country.region} · {(country.standardDocs === false ? 0 : DOC_TYPES.length) + forms.length + (extra?.length ?? 0)} documents</p>
             </div>
           </div>
         </div>
