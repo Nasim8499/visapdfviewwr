@@ -1,14 +1,12 @@
 # Roadmap
-- [x] Full-screen Chat page (Bangla replies, animated typing, first greeting, quick chips)
-- [x] In-chat PDF preview/download cards for all countries & document types
-- [x] Keep Home page design unchanged (no redesign)
-- [x] Saved chat history (return to previous conversations)
-- [x] Security scan of chat assistant + fix findings
-- [ ] Browser automation agent (Browser Use Cloud) in chat — needs API key
-- [ ] Applicant cases: list with search + filters (applicant, visa type, status)
-- [ ] Case page: status timeline + upcoming milestones
-- [ ] Document upload + AI extraction / missing & inconsistent flags
-- [ ] Printable case summary PDF (details, status, document checklist)
-- [ ] Link Home "+ New Applicant" to cases; verify cases flow builds
-- [ ] Passport/ID photo OCR auto-fill on new case form
-- [ ] Agent integrations (MCP server, OAuth)
+
+## In progress
+- [ ] Admin/user roles (visahobe@gmail.com = admin on signup) — migration done, UI wiring pending
+- [ ] Admin PDF upload in country sheet (country-docs bucket + country_documents table)
+- [ ] Admin-only AI PDF generator in chat (generateVisaPdfContent + jspdf render + upload)
+- [ ] Cases pages: admin full access, user view-only
+- [ ] Chat doc suggestions: include ALL PDFs — Turkey's 5 forms, all country forms, and admin-uploaded country_documents (dynamic in system prompt)
+- [ ] Chat assistant answers questions about the app itself (features, how to use) — extend system prompt
+
+## Verify
+- [ ] Build OK + Playwright test: role badge, admin upload, chat suggestions with Turkey forms
