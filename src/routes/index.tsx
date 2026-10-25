@@ -319,6 +319,42 @@ function CountrySheet({ country, onClose, onPreview }: { country: Country; onClo
             </li>
           ))}
         </ul>
+        {(isAdmin || (extra && extra.length > 0)) && (
+          <div className="px-5 pt-5">
+            <h3 className="mb-2 text-sm font-extrabold text-navy">First Fly Documents{extra ? ` (${extra.length})` : ""}</h3>
+            {addErr && <p className="mb-2 rounded-lg bg-fail/10 px-3 py-2 text-xs text-fail">{addErr}</p>}
+            <ul className="space-y-2.5">
+              {(extra ?? []).map((d) => (
+                <li key={d.id} className="flex items-center gap-3 rounded-2xl border bg-card p-3 shadow-soft">
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-muted text-blue">
+                    <Icon d={I.doc} />
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-sm font-semibold leading-snug text-navy">{d.title}</p>
+                    <p className="truncate text-[0.68rem] text-muted-foreground">{d.file_name}</p>
+                  </div>
+                  <button onClick={() => previewDoc(d)} aria-label={`Preview ${d.title}`} className="grid h-9 w-9 place-items-center rounded-full bg-muted text-navy">
+                    <Icon d={I.eye} className="h-4 w-4" />
+                  </button>
+                  <button onClick={() => downloadCountryDoc(d)} aria-label={`Download ${d.title}`} className="gradient-blue grid h-9 w-9 place-items-center rounded-full text-card shadow-glow">
+                    <Icon d={I.dl} className="h-4 w-4" />
+                  </button>
+                  {isAdmin && (
+                    <button onClick={() => removeDoc(d)} aria-label={`Delete ${d.title}`} className="grid h-9 w-9 place-items-center rounded-full bg-fail/10 text-fail">
+                      <Icon d={I.x} className="h-4 w-4" />
+                    </button>
+                  )}
+                </li>
+              ))}
+            </ul>
+            {isAdmin && (
+              <label className={`mt-2.5 flex cursor-pointer items-center justify-center gap-2 rounded-2xl border border-dashed border-blue bg-card py-3 text-sm font-bold text-blue ${adding ? "opacity-60" : ""}`}>
+                <Icon d={I.plus} className="h-4 w-4" /> {adding ? "আপলোড হচ্ছে..." : "Add PDF (admin)"}
+                <input type="file" accept="application/pdf" className="sr-only" disabled={adding} onChange={(e) => { addPdf(e.target.files?.[0]); e.target.value = ""; }} />
+              </label>
+            )}
+          </div>
+        )}
         {forms.length > 0 && (
           <div className="px-5 pt-5">
             <h3 className="mb-2 text-sm font-extrabold text-navy">Official Forms · Auto-fill ({forms.length})</h3>
