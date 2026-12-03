@@ -16,10 +16,14 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ConnectRouteImport } from './routes/connect'
 import { Route as McpRouteImport } from './routes/mcp'
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
+import { Route as AuthenticatedAgentRouteImport } from './routes/_authenticated/agent'
+import { Route as AuthenticatedPricingRouteImport } from './routes/_authenticated/pricing'
 import { Route as ApiApprovalsRouteImport } from './routes/api/approvals'
 import { Route as ApiBrowserPreviewRouteImport } from './routes/api/browser-preview'
+import { Route as ApiBrowserTaskRouteImport } from './routes/api/browser-task'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as ApiLiveRouteImport } from './routes/api/live'
+import { Route as ApiPricesRouteImport } from './routes/api/prices'
 import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
 import { Route as AuthenticatedCasesIndexRouteImport } from './routes/_authenticated/cases.index'
 import { Route as AuthenticatedCasesCaseIdRouteImport } from './routes/_authenticated/cases.$caseId'
@@ -62,6 +66,16 @@ const Char91DotwellKnownChar93OauthProtectedResourceRoute =
     path: '/.well-known/oauth-protected-resource',
     getParentRoute: () => rootRouteImport,
   } as any)
+const AuthenticatedAgentRoute = AuthenticatedAgentRouteImport.update({
+  id: '/agent',
+  path: '/agent',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedPricingRoute = AuthenticatedPricingRouteImport.update({
+  id: '/pricing',
+  path: '/pricing',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const ApiApprovalsRoute = ApiApprovalsRouteImport.update({
   id: '/api/approvals',
   path: '/api/approvals',
@@ -72,6 +86,11 @@ const ApiBrowserPreviewRoute = ApiBrowserPreviewRouteImport.update({
   path: '/api/browser-preview',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiBrowserTaskRoute = ApiBrowserTaskRouteImport.update({
+  id: '/api/browser-task',
+  path: '/api/browser-task',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiChatRoute = ApiChatRouteImport.update({
   id: '/api/chat',
   path: '/api/chat',
@@ -80,6 +99,11 @@ const ApiChatRoute = ApiChatRouteImport.update({
 const ApiLiveRoute = ApiLiveRouteImport.update({
   id: '/api/live',
   path: '/api/live',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPricesRoute = ApiPricesRouteImport.update({
+  id: '/api/prices',
+  path: '/api/prices',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DotlovableOauthConsentRoute = DotlovableOauthConsentRouteImport.update({
@@ -122,10 +146,14 @@ export interface FileRoutesByFullPath {
   '/connect': typeof ConnectRoute
   '/mcp': typeof McpRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
+  '/agent': typeof AuthenticatedAgentRoute
+  '/pricing': typeof AuthenticatedPricingRoute
   '/api/approvals': typeof ApiApprovalsRoute
   '/api/browser-preview': typeof ApiBrowserPreviewRoute
+  '/api/browser-task': typeof ApiBrowserTaskRoute
   '/api/chat': typeof ApiChatRoute
   '/api/live': typeof ApiLiveRoute
+  '/api/prices': typeof ApiPricesRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/cases/$caseId': typeof AuthenticatedCasesCaseIdRoute
   '/cases/new': typeof AuthenticatedCasesNewRoute
@@ -140,10 +168,14 @@ export interface FileRoutesByTo {
   '/connect': typeof ConnectRoute
   '/mcp': typeof McpRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
+  '/agent': typeof AuthenticatedAgentRoute
+  '/pricing': typeof AuthenticatedPricingRoute
   '/api/approvals': typeof ApiApprovalsRoute
   '/api/browser-preview': typeof ApiBrowserPreviewRoute
+  '/api/browser-task': typeof ApiBrowserTaskRoute
   '/api/chat': typeof ApiChatRoute
   '/api/live': typeof ApiLiveRoute
+  '/api/prices': typeof ApiPricesRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/cases/$caseId': typeof AuthenticatedCasesCaseIdRoute
   '/cases/new': typeof AuthenticatedCasesNewRoute
@@ -160,10 +192,14 @@ export interface FileRoutesById {
   '/connect': typeof ConnectRoute
   '/mcp': typeof McpRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
+  '/_authenticated/agent': typeof AuthenticatedAgentRoute
+  '/_authenticated/pricing': typeof AuthenticatedPricingRoute
   '/api/approvals': typeof ApiApprovalsRoute
   '/api/browser-preview': typeof ApiBrowserPreviewRoute
+  '/api/browser-task': typeof ApiBrowserTaskRoute
   '/api/chat': typeof ApiChatRoute
   '/api/live': typeof ApiLiveRoute
+  '/api/prices': typeof ApiPricesRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/_authenticated/cases/$caseId': typeof AuthenticatedCasesCaseIdRoute
   '/_authenticated/cases/new': typeof AuthenticatedCasesNewRoute
@@ -180,10 +216,14 @@ export interface FileRouteTypes {
     | '/connect'
     | '/mcp'
     | '/.well-known/oauth-protected-resource'
+    | '/agent'
+    | '/pricing'
     | '/api/approvals'
     | '/api/browser-preview'
+    | '/api/browser-task'
     | '/api/chat'
     | '/api/live'
+    | '/api/prices'
     | '/.lovable/oauth/consent'
     | '/cases/$caseId'
     | '/cases/new'
@@ -198,10 +238,14 @@ export interface FileRouteTypes {
     | '/connect'
     | '/mcp'
     | '/.well-known/oauth-protected-resource'
+    | '/agent'
+    | '/pricing'
     | '/api/approvals'
     | '/api/browser-preview'
+    | '/api/browser-task'
     | '/api/chat'
     | '/api/live'
+    | '/api/prices'
     | '/.lovable/oauth/consent'
     | '/cases/$caseId'
     | '/cases/new'
@@ -217,10 +261,14 @@ export interface FileRouteTypes {
     | '/connect'
     | '/mcp'
     | '/.well-known/oauth-protected-resource'
+    | '/_authenticated/agent'
+    | '/_authenticated/pricing'
     | '/api/approvals'
     | '/api/browser-preview'
+    | '/api/browser-task'
     | '/api/chat'
     | '/api/live'
+    | '/api/prices'
     | '/.lovable/oauth/consent'
     | '/_authenticated/cases/$caseId'
     | '/_authenticated/cases/new'
@@ -239,8 +287,10 @@ export interface RootRouteChildren {
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   ApiApprovalsRoute: typeof ApiApprovalsRoute
   ApiBrowserPreviewRoute: typeof ApiBrowserPreviewRoute
+  ApiBrowserTaskRoute: typeof ApiBrowserTaskRoute
   ApiChatRoute: typeof ApiChatRoute
   ApiLiveRoute: typeof ApiLiveRoute
+  ApiPricesRoute: typeof ApiPricesRoute
   DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
 }
 
@@ -295,6 +345,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/agent': {
+      id: '/_authenticated/agent'
+      path: '/agent'
+      fullPath: '/agent'
+      preLoaderRoute: typeof AuthenticatedAgentRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/pricing': {
+      id: '/_authenticated/pricing'
+      path: '/pricing'
+      fullPath: '/pricing'
+      preLoaderRoute: typeof AuthenticatedPricingRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/api/approvals': {
       id: '/api/approvals'
       path: '/api/approvals'
@@ -309,6 +373,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiBrowserPreviewRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/browser-task': {
+      id: '/api/browser-task'
+      path: '/api/browser-task'
+      fullPath: '/api/browser-task'
+      preLoaderRoute: typeof ApiBrowserTaskRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/chat': {
       id: '/api/chat'
       path: '/api/chat'
@@ -321,6 +392,13 @@ declare module '@tanstack/react-router' {
       path: '/api/live'
       fullPath: '/api/live'
       preLoaderRoute: typeof ApiLiveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/prices': {
+      id: '/api/prices'
+      path: '/api/prices'
+      fullPath: '/api/prices'
+      preLoaderRoute: typeof ApiPricesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/.lovable/oauth/consent': {
@@ -369,6 +447,8 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAgentRoute: typeof AuthenticatedAgentRoute
+  AuthenticatedPricingRoute: typeof AuthenticatedPricingRoute
   AuthenticatedCasesCaseIdRoute: typeof AuthenticatedCasesCaseIdRoute
   AuthenticatedCasesNewRoute: typeof AuthenticatedCasesNewRoute
   AuthenticatedChatThreadIdRoute: typeof AuthenticatedChatThreadIdRoute
@@ -377,6 +457,8 @@ interface AuthenticatedRouteRouteChildren {
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAgentRoute: AuthenticatedAgentRoute,
+  AuthenticatedPricingRoute: AuthenticatedPricingRoute,
   AuthenticatedCasesCaseIdRoute: AuthenticatedCasesCaseIdRoute,
   AuthenticatedCasesNewRoute: AuthenticatedCasesNewRoute,
   AuthenticatedChatThreadIdRoute: AuthenticatedChatThreadIdRoute,
@@ -398,8 +480,10 @@ const rootRouteChildren: RootRouteChildren = {
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
   ApiApprovalsRoute: ApiApprovalsRoute,
   ApiBrowserPreviewRoute: ApiBrowserPreviewRoute,
+  ApiBrowserTaskRoute: ApiBrowserTaskRoute,
   ApiChatRoute: ApiChatRoute,
   ApiLiveRoute: ApiLiveRoute,
+  ApiPricesRoute: ApiPricesRoute,
   DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
 }
 export const routeTree = rootRouteImport
