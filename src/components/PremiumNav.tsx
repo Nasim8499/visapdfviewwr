@@ -13,7 +13,7 @@ export function PremiumNav() {
   const path = useRouterState({ select: (s) => s.location.pathname });
   return (
     <nav className="fixed inset-x-3 bottom-3 z-40 md:hidden">
-      <div className="glass mx-auto flex max-w-md items-end justify-between rounded-[28px] px-3 pb-[calc(env(safe-area-inset-bottom)+0.5rem)] pt-2">
+      <div className="lg-nav mx-auto flex max-w-md items-end justify-between rounded-[28px] px-3 pb-[calc(env(safe-area-inset-bottom)+0.5rem)] pt-2">
         {items.map(({ to, label, Icon, center }) => {
           const active = to === "/" ? path === "/" : path.startsWith(to);
           if (center) {

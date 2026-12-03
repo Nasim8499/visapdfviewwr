@@ -119,7 +119,7 @@ function AgentPage() {
       <div className="fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+4.75rem)] z-30 px-4">
         <form
           onSubmit={(e) => { e.preventDefault(); void send(input); }}
-          className="glass mx-auto flex max-w-md items-end gap-2 rounded-[26px] p-2"
+          className="lg-nav mx-auto flex max-w-md items-end gap-2 rounded-[26px] p-2"
         >
           <button type="button" aria-label="Attach" className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-foreground/5 text-navy transition active:scale-90">
             <Plus size={18} />

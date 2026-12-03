@@ -85,7 +85,7 @@ function Dashboard() {
     <div className="min-h-screen bg-background pb-28">
       <div className="mx-auto w-full max-w-md">
         {/* Header */}
-        <header className="flex items-center gap-3 px-5 pt-5">
+        <header className="lg-glass sticky top-0 z-30 mb-3 flex items-center gap-3 rounded-b-[26px] border-x-0 border-t-0 px-4 py-3 pt-[calc(env(safe-area-inset-top)+0.7rem)]">
           <div className="flex flex-1 items-center gap-2">
             <span className="gradient-blue grid h-12 w-12 place-items-center rounded-2xl text-card shadow-glow">
               <Icon d={I.globe} className="h-7 w-7" />
@@ -175,8 +175,8 @@ function Dashboard() {
       </div>
 
       {/* Bottom nav */}
-      <nav className="fixed inset-x-0 bottom-0 z-30 border-t bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur">
-        <div className="mx-auto grid max-w-md grid-cols-6 items-end px-2 pb-2 pt-1 text-[0.68rem]">
+      <nav className="fixed inset-x-3 bottom-3 z-40 pb-[env(safe-area-inset-bottom)]">
+        <div className="lg-nav mx-auto grid max-w-md grid-cols-6 items-end rounded-[28px] px-2 pb-2 pt-1.5 text-[0.68rem]">
           {[
             { l: "Home", d: I.home },
             { l: "Countries", d: I.globe, active: true },

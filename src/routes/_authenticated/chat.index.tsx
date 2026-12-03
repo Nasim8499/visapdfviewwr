@@ -1,6 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { useLive } from "@/hooks/use-live";
 
 export const Route = createFileRoute("/_authenticated/chat/")({
   head: () => ({
@@ -34,7 +35,8 @@ function ChatList() {
     if (error) setErr("চ্যাট লোড করা যায়নি।");
     setThreads(data ?? []);
   }
-  useEffect(() => { load(); }, []);
+  const { version } = useLive();
+  useEffect(() => { load(); }, [version]);
 
   async function startNew() {
     try {

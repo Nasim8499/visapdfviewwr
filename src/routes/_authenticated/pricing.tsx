@@ -4,6 +4,7 @@ import { Check, Loader2, Pencil, ShieldCheck } from "lucide-react";
 import { AppHeader } from "@/components/AppHeader";
 import { PremiumNav } from "@/components/PremiumNav";
 import { supabase } from "@/integrations/supabase/client";
+import { useLive } from "@/hooks/use-live";
 import { COUNTRIES } from "@/lib/visa-data";
 
 export const Route = createFileRoute("/_authenticated/pricing")({
