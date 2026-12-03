@@ -13,7 +13,7 @@ export default defineTool({
     const list = COUNTRIES.filter((c) => !f || c.slug.toLowerCase().replace(/[^a-z]/g, "") === f || c.name.toLowerCase().replace(/[^a-z]/g, "") === f).map((c) => ({
       country: c.name,
       slug: c.slug,
-      documents: DOC_TYPES.map((d) => ({ type: d.label, path: `/docs/${c.slug}_${d.key}.pdf` })),
+      documents: DOC_TYPES.map((d) => ({ type: d.label })),
     }));
     return { content: [{ type: "text", text: JSON.stringify(list) }], structuredContent: { countries: list } };
   },

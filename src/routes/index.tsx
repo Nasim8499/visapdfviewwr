@@ -6,12 +6,12 @@ import {
   type Country,
   type DocType,
   flagUrl,
-  pdfUrl,
   photoUrl,
 } from "@/lib/visa-data";
 import { PdfViewer } from "@/components/PdfViewer";
+import { useLive } from "@/hooks/use-live";
 import { FormAutofill } from "@/components/FormAutofill";
-import { COUNTRY_FORMS, formUrl, filledSampleUrl, type VisaForm } from "@/lib/visa-forms";
+import { formUrl, filledSampleUrl, type VisaForm } from "@/lib/visa-forms";
 import { useRole } from "@/lib/use-role";
 import {
   countryDocUrl,
@@ -44,25 +44,6 @@ export const Route = createFileRoute("/")({
   component: Dashboard,
 });
 
-async function downloadPdf(slug: string, doc: DocType) {
-  const url = pdfUrl(slug, doc);
-  const filename = `${slug}_${doc}.pdf`;
-  try {
-    const res = await fetch(url);
-    if (!res.ok) throw new Error(String(res.status));
-    const blob = await res.blob();
-    const objectUrl = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = objectUrl;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
-  } catch {
-    window.open(url, "_blank", "noopener,noreferrer");
-  }
-}
 
 const Icon = ({ d, className = "h-5 w-5" }: { d: string; className?: string }) => (
   <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -89,7 +70,6 @@ function Dashboard() {
   const { isAdmin } = useRole();
   const [query, setQuery] = useState("");
   const [country, setCountry] = useState<Country | null>(null);
-  const [preview, setPreview] = useState<{ country: Country; doc: DocType } | null>(null);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -230,15 +210,14 @@ function Dashboard() {
 
       {country && (
         <CountrySheet country={country} onClose={() => setCountry(null)}
-          onPreview={(doc) => setPreview({ country, doc })} />
+          />
       )}
-      {preview && <PreviewModal {...preview} onClose={() => setPreview(null)} />}
     </div>
   );
 }
 
-function CountrySheet({ country, onClose, onPreview }: { country: Country; onClose: () => void; onPreview: (d: DocType) => void }) {
-  const forms = COUNTRY_FORMS[country.slug] ?? [];
+function CountrySheet({ country, onClose }: { country: Country; onClose: () => void }) {
+  const { version, connected } = useLive();
   const [view, setView] = useState<{ url: string; title: string } | null>(null);
   const [fill, setFill] = useState<VisaForm | null>(null);
   const { isAdmin } = useRole();
@@ -248,7 +227,7 @@ function CountrySheet({ country, onClose, onPreview }: { country: Country; onClo
 
   useEffect(() => {
     listCountryDocs(country.slug).then(setExtra);
-  }, [country.slug]);
+  }, [country.slug, version]);
 
   async function addPdf(file: File | undefined) {
     if (!file) return;
@@ -293,35 +272,17 @@ function CountrySheet({ country, onClose, onPreview }: { country: Country; onClo
             <img src={flagUrl(country.slug)} alt="" className="h-12 w-12 rounded-full border-[3px] border-card object-cover shadow-soft" />
             <div>
               <h2 className="text-2xl font-extrabold text-navy">{country.name}</h2>
-              <p className="text-xs text-muted-foreground">{country.region} · {(country.standardDocs === false ? 0 : DOC_TYPES.length) + forms.length + (extra?.length ?? 0)} documents</p>
+              <p className="text-xs text-muted-foreground">{country.region} · {extra?.length ?? 0} documents{connected ? " · live" : ""}</p>
             </div>
           </div>
         </div>
-        <ul className="space-y-2.5 px-5 pt-4">
-          {(country.standardDocs === false ? [] : DOC_TYPES).map((d) => (
-            <li key={d.key} className="flex items-center gap-3 rounded-2xl border bg-card p-3 shadow-soft">
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-muted text-blue">
-                <Icon d={I.doc} />
-              </span>
-              <div className="min-w-0 flex-1">
-                <p className="text-sm font-semibold leading-snug text-navy">{d.label}</p>
-                <p className="truncate text-[0.68rem] text-muted-foreground">
-                  {d.isNew && <span className="mr-1 rounded bg-blue px-1.5 py-0.5 font-bold text-card">NEW</span>}
-                  {country.slug}_{d.key}.pdf
-                </p>
-              </div>
-              <button onClick={() => onPreview(d.key)} aria-label={`Preview ${d.label}`} className="grid h-9 w-9 place-items-center rounded-full bg-muted text-navy">
-                <Icon d={I.eye} className="h-4 w-4" />
-              </button>
-              <button onClick={() => downloadPdf(country.slug, d.key)} aria-label={`Download ${d.label}`} className="gradient-blue grid h-9 w-9 place-items-center rounded-full text-card shadow-glow">
-                <Icon d={I.dl} className="h-4 w-4" />
-              </button>
-            </li>
-          ))}
-        </ul>
-        {(isAdmin || (extra && extra.length > 0)) && (
-          <div className="px-5 pt-5">
-            <h3 className="mb-2 text-sm font-extrabold text-navy">First Fly Documents{extra ? ` (${extra.length})` : ""}</h3>
+        <div className="px-5 pt-5">
+            <h3 className="mb-2 text-sm font-extrabold text-navy">Country documents{extra ? ` (${extra.length})` : ""}</h3>
+            {extra && extra.length === 0 && !isAdmin && (
+              <p className="rounded-2xl border border-dashed bg-card px-4 py-6 text-center text-xs text-muted-foreground">
+                No documents uploaded for {country.name} yet. Country files will appear here as soon as they are added.
+              </p>
+            )}
             {addErr && <p className="mb-2 rounded-lg bg-fail/10 px-3 py-2 text-xs text-fail">{addErr}</p>}
             <ul className="space-y-2.5">
               {(extra ?? []).map((d) => (
@@ -354,31 +315,6 @@ function CountrySheet({ country, onClose, onPreview }: { country: Country; onClo
               </label>
             )}
           </div>
-        )}
-        {forms.length > 0 && (
-          <div className="px-5 pt-5">
-            <h3 className="mb-2 text-sm font-extrabold text-navy">Official Forms · Auto-fill ({forms.length})</h3>
-            <ul className="space-y-2.5">
-              {forms.map((f) => (
-                <li key={f.file} className="rounded-2xl border bg-card p-3 shadow-soft">
-                  <div className="flex items-start gap-3">
-                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-muted text-sm font-extrabold text-blue">{f.no}</span>
-                    <div className="min-w-0 flex-1">
-                      <p className="text-sm font-semibold leading-snug text-navy">{f.title}</p>
-                      <p className="truncate text-[0.68rem] text-muted-foreground">{f.file}</p>
-                    </div>
-                  </div>
-                  <div className="mt-2.5 grid grid-cols-4 gap-1.5 text-[0.7rem] font-bold">
-                    <button onClick={() => setView({ url: formUrl(f.file), title: f.title })} className="rounded-lg bg-muted py-2 text-navy">Preview</button>
-                    <a href={formUrl(f.file)} download={f.file} className="rounded-lg bg-muted py-2 text-center text-navy">Blank</a>
-                    <button onClick={() => setView({ url: filledSampleUrl(f.file), title: `${f.title} (sample)` })} className="rounded-lg bg-muted py-2 text-navy">Sample</button>
-                    <button onClick={() => setFill(f)} className="gradient-blue rounded-lg py-2 text-card shadow-glow">Auto-fill</button>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
         {view && (
           <div className="fixed inset-0 z-50 flex flex-col bg-card" role="dialog" aria-modal="true" aria-label={view.title}>
             <div className="flex items-center gap-3 border-b px-4 py-3 pt-[calc(env(safe-area-inset-top)+0.75rem)]">
@@ -396,30 +332,3 @@ function CountrySheet({ country, onClose, onPreview }: { country: Country; onClo
   );
 }
 
-function PreviewModal({ country, doc, onClose }: { country: Country; doc: DocType; onClose: () => void }) {
-  const url = pdfUrl(country.slug, doc);
-  const label = DOC_TYPES.find((d) => d.key === doc)?.label ?? doc;
-  return (
-    <div className="fixed inset-0 z-50 flex items-stretch justify-center bg-navy/70 backdrop-blur-sm sm:items-center sm:p-6" onClick={onClose} role="dialog" aria-modal="true" aria-label={`${country.name} ${label} preview`}>
-      <div className="flex h-[100dvh] w-full flex-col overflow-hidden bg-card shadow-lift sm:h-[85vh] sm:max-w-4xl sm:rounded-2xl" onClick={(e) => e.stopPropagation()}>
-        <div className="flex items-center gap-3 border-b px-4 py-3 pt-[calc(env(safe-area-inset-top)+0.75rem)]">
-          <img src={flagUrl(country.slug)} alt="" className="h-9 w-9 rounded-full object-cover" />
-          <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-bold text-navy">{country.name}</p>
-            <p className="truncate text-[0.7rem] text-muted-foreground">{label}</p>
-          </div>
-          <button onClick={onClose} className="grid h-9 w-9 place-items-center rounded-full bg-muted text-navy" aria-label="Close preview">
-            <Icon d={I.x} className="h-4 w-4" />
-          </button>
-        </div>
-        <div className="relative flex-1 overflow-hidden bg-viewer">
-          <PdfViewer url={url} />
-        </div>
-        <div className="flex gap-2 border-t p-3 pb-[calc(env(safe-area-inset-bottom)+0.75rem)]">
-          <a href={url} target="_blank" rel="noreferrer" className="flex-1 rounded-xl border bg-muted py-2.5 text-center text-sm font-bold text-navy">Open</a>
-          <button onClick={() => downloadPdf(country.slug, doc)} className="gradient-blue flex-1 rounded-xl py-2.5 text-center text-sm font-bold text-card shadow-glow">Download</button>
-        </div>
-      </div>
-    </div>
-  );
-}

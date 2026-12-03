@@ -48,5 +48,4 @@ export const COUNTRIES: Country[] = [
 const photos = import.meta.glob("/src/assets/countries/*.jpg", { eager: true, import: "default" }) as Record<string, string>;
 export const photoUrl = (slug: string) => photos[`/src/assets/countries/${slug}.jpg`];
 
-export const pdfUrl = (slug: string, doc: DocType) => `/docs/${slug}_${doc}.pdf`;
 export const flagUrl = (slug: string) => `/flags/${slug}.svg`;

@@ -3,7 +3,6 @@ import { supabase } from "@/integrations/supabase/client";
 import { useEffect, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import { COUNTRIES, DOC_TYPES, type Country, type DocType, flagUrl } from "@/lib/visa-data";
-import { PreviewModal, downloadPdf } from "@/components/PreviewModal";
 
 export const Route = createFileRoute("/_authenticated/chat/$threadId")({
   head: () => ({
@@ -68,7 +67,6 @@ function ChatPage() {
   }, [threadId]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
-  const [preview, setPreview] = useState<{ country: Country; doc: DocType } | null>(null);
   const endRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const abortRef = useRef<AbortController | null>(null);
@@ -182,8 +180,7 @@ function ChatPage() {
                             <p className="truncate text-sm font-semibold text-navy">{DOC_TYPES.find((d) => d.key === doc)?.label}</p>
                             <p className="truncate text-[0.68rem] text-muted-foreground">{country.name} · PDF</p>
                           </div>
-                          <button onClick={() => setPreview({ country, doc })} className="rounded-full bg-muted px-3 py-1.5 text-xs font-semibold text-navy">প্রিভিউ</button>
-                          <button onClick={() => downloadPdf(country.slug, doc)} className="gradient-blue rounded-full px-3 py-1.5 text-xs font-semibold text-card">ডাউনলোড</button>
+                          <span className="rounded-full bg-muted px-3 py-1.5 text-xs font-semibold text-muted-foreground">লাইব্রেরিতে দেখুন</span>
                         </div>
                       ))}
                     </div>
@@ -231,7 +228,6 @@ function ChatPage() {
           )}
         </form>
       </div>
-      {preview && <PreviewModal {...preview} onClose={() => setPreview(null)} />}
     </div>
   );
 }
