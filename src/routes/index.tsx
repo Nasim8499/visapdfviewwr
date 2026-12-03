@@ -9,6 +9,7 @@ import {
   photoUrl,
 } from "@/lib/visa-data";
 import { PdfViewer } from "@/components/PdfViewer";
+import { PremiumNav } from "@/components/PremiumNav";
 import { useLive } from "@/hooks/use-live";
 import { FormAutofill } from "@/components/FormAutofill";
 import { type VisaForm } from "@/lib/visa-forms";
@@ -97,6 +98,12 @@ function Dashboard() {
               <p className="text-[0.62rem] font-bold uppercase tracking-[0.2em] text-navy">International</p>
               <p className="text-[0.62rem] text-muted-foreground">Your Visa, Our Priority</p>
             </div>
+            <Link to="/cases/new" aria-label="New applicant" className="ml-auto grid h-10 w-10 place-items-center rounded-full bg-foreground/5 text-navy transition active:scale-90">
+              <Icon d={I.plus} className="h-5 w-5" />
+            </Link>
+            <Link to="/approvals" aria-label="Approvals" className="grid h-10 w-10 place-items-center rounded-full bg-foreground/5 text-navy transition active:scale-90">
+              <Icon d={I.bell} className="h-5 w-5" />
+            </Link>
           </div>
           <button className="relative grid h-11 w-11 place-items-center rounded-full text-navy" aria-label="Notifications">
             <Icon d={I.bell} className="h-6 w-6" />
@@ -174,41 +181,7 @@ function Dashboard() {
         </section>
       </div>
 
-      {/* Bottom nav */}
-      <nav className="fixed inset-x-3 bottom-3 z-40 pb-[env(safe-area-inset-bottom)]">
-        <div className="lg-nav mx-auto grid max-w-md grid-cols-6 items-end rounded-[28px] px-2 pb-2 pt-1.5 text-[0.68rem]">
-          {[
-            { l: "Home", d: I.home },
-            { l: "Countries", d: I.globe, active: true },
-            { l: "New Applicant", d: I.plus, center: true },
-            { l: "Documents", d: I.doc },
-            { l: "Chat", d: I.chat },
-            { l: "Agent", d: I.chat },
-          ].map((t) =>
-            t.center ? (
-              <Link key={t.l} to="/cases/new" className="flex flex-col items-center gap-1 text-muted-foreground">
-                <span className="gradient-blue -mt-7 grid h-14 w-14 place-items-center rounded-full text-card shadow-glow">
-                  <Icon d={t.d} className="h-7 w-7" />
-                </span>
-                {t.l}
-              </Link>
-            ) : (
-              t.l === "Chat" || t.l === "Agent" ? (
-                <Link key={t.l} to={t.l === "Chat" ? "/chat" : "/connect"} className="flex flex-col items-center gap-1 py-1 text-muted-foreground">
-                  <Icon d={t.d} className="h-6 w-6" />
-                  {t.l}
-                </Link>
-              ) : (
-              <button key={t.l} className={`flex flex-col items-center gap-1 py-1 ${t.active ? "font-semibold text-blue" : "text-muted-foreground"}`}>
-                <Icon d={t.d} className="h-6 w-6" />
-                {t.l}
-                {t.active && <span className="h-0.5 w-8 rounded bg-blue" />}
-              </button>
-              )
-            ),
-          )}
-        </div>
-      </nav>
+      <PremiumNav />
 
       {country && (
         <CountrySheet country={country} onClose={() => setCountry(null)}

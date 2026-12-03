@@ -1,5 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { MessageSquare, ShieldCheck, Sparkles, Search, ArrowLeft } from "lucide-react";
+import { Plus, ShieldCheck, Sparkles, ArrowLeft } from "lucide-react";
 
 const titles: Record<string, string> = {
   "/": "First Fly",
@@ -27,8 +27,8 @@ export function AppHeader({ title, subtitle, back }: { title?: string; subtitle?
         <p className="truncate text-[0.95rem] font-extrabold leading-tight text-navy">{label}</p>
         <p className="truncate text-[0.68rem] text-muted-foreground">{subtitle ?? "First Fly International · live"}</p>
       </div>
-      <Link to="/agent" aria-label="AI agent" className="grid h-10 w-10 place-items-center rounded-full bg-foreground/5 text-navy transition active:scale-90">
-        <MessageSquare size={17} />
+      <Link to="/cases/new" aria-label="New applicant" className="grid h-10 w-10 place-items-center rounded-full bg-foreground/5 text-navy transition active:scale-90">
+        <Plus size={18} />
       </Link>
       <Link to="/approvals" aria-label="Approvals" className="grid h-10 w-10 place-items-center rounded-full bg-foreground/5 text-navy transition active:scale-90">
         <ShieldCheck size={17} />

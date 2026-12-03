@@ -1,11 +1,11 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Bot, Globe2, Home, ShieldCheck, Wallet } from "lucide-react";
+import { Bot, Globe2, Home, MessageSquare, Wallet } from "lucide-react";
 
 const items = [
   { to: "/", label: "Home", Icon: Home },
-  { to: "/pricing", label: "Prices", Icon: Wallet },
+  { to: "/chat", label: "Chat", Icon: MessageSquare },
   { to: "/agent", label: "Agent", Icon: Bot, center: true },
-  { to: "/approvals", label: "Approvals", Icon: ShieldCheck },
+  { to: "/pricing", label: "Prices", Icon: Wallet },
   { to: "/connect", label: "Connect", Icon: Globe2 },
 ];
 
