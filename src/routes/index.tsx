@@ -11,7 +11,8 @@ import {
 import { PdfViewer } from "@/components/PdfViewer";
 import { useLive } from "@/hooks/use-live";
 import { FormAutofill } from "@/components/FormAutofill";
-import { formUrl, filledSampleUrl, type VisaForm } from "@/lib/visa-forms";
+import { type VisaForm } from "@/lib/visa-forms";
+import { formsForCountry } from "@/data/forms-catalog";
 import { useRole } from "@/lib/use-role";
 import {
   countryDocUrl,
@@ -220,6 +221,7 @@ function CountrySheet({ country, onClose }: { country: Country; onClose: () => v
   const { version, connected } = useLive();
   const [view, setView] = useState<{ url: string; title: string } | null>(null);
   const [fill, setFill] = useState<VisaForm | null>(null);
+  const forms = formsForCountry(country.slug);
   const { isAdmin } = useRole();
   const [extra, setExtra] = useState<CountryDoc[] | null>(null);
   const [adding, setAdding] = useState(false);
@@ -272,11 +274,46 @@ function CountrySheet({ country, onClose }: { country: Country; onClose: () => v
             <img src={flagUrl(country.slug)} alt="" className="h-12 w-12 rounded-full border-[3px] border-card object-cover shadow-soft" />
             <div>
               <h2 className="text-2xl font-extrabold text-navy">{country.name}</h2>
-              <p className="text-xs text-muted-foreground">{country.region} · {extra?.length ?? 0} documents{connected ? " · live" : ""}</p>
+              <p className="text-xs text-muted-foreground">{country.region} · {forms.length + (extra?.length ?? 0)} files{connected ? " · live" : ""}</p>
             </div>
           </div>
         </div>
         <div className="px-5 pt-5">
+            {forms.length > 0 && (
+              <div className="mb-5">
+                <h3 className="mb-2 text-sm font-extrabold text-navy">Official application forms ({forms.length})</h3>
+                <ul className="space-y-2.5">
+                  {forms.map((f) => (
+                    <li key={f.file} className="flex items-center gap-3 rounded-2xl border bg-card p-3 shadow-soft">
+                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-muted text-blue">
+                        <Icon d={I.doc} />
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <p className="text-sm font-semibold leading-snug text-navy">Form {f.code}</p>
+                        <p className="truncate text-[0.68rem] text-muted-foreground">
+                          {f.pages} pages{f.fillable ? ` | fillable, ${f.fields} fields` : " | print and sign"}
+                        </p>
+                      </div>
+                      <button
+                        onClick={() => setView({ url: f.url, title: `Form ${f.code} - ${country.name}` })}
+                        aria-label={`Preview form ${f.code}`}
+                        className="grid h-9 w-9 place-items-center rounded-full bg-muted text-navy"
+                      >
+                        <Icon d={I.eye} className="h-4 w-4" />
+                      </button>
+                      <a
+                        href={f.url}
+                        download={f.file}
+                        aria-label={`Download form ${f.code}`}
+                        className="gradient-blue grid h-9 w-9 place-items-center rounded-full text-card shadow-glow"
+                      >
+                        <Icon d={I.dl} className="h-4 w-4" />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
             <h3 className="mb-2 text-sm font-extrabold text-navy">Country documents{extra ? ` (${extra.length})` : ""}</h3>
             {extra && extra.length === 0 && !isAdmin && (
               <p className="rounded-2xl border border-dashed bg-card px-4 py-6 text-center text-xs text-muted-foreground">

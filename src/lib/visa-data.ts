@@ -43,9 +43,31 @@ export const COUNTRIES: Country[] = [
   { name: "Montenegro", slug: "Montenegro", region: "Europe", updated: "26 Sep 2026" },
   { name: "Morocco", slug: "Morocco", region: "Africa", updated: "25 Sep 2026" },
   { name: "New Zealand", slug: "New_Zealand", region: "Oceania", updated: "24 Sep 2026" },
+  { name: "Belarus", slug: "Belarus", region: "Europe", updated: "03 Dec 2026", standardDocs: false },
+  { name: "Fiji", slug: "Fiji", region: "Oceania", updated: "03 Dec 2026", standardDocs: false },
+  { name: "Russia", slug: "Russia", region: "Europe", updated: "03 Dec 2026", standardDocs: false },
 ];
 
-const photos = import.meta.glob("/src/assets/countries/*.jpg", { eager: true, import: "default" }) as Record<string, string>;
-export const photoUrl = (slug: string) => photos[`/src/assets/countries/${slug}.jpg`];
+const FLAGS: Record<string, true> = {
+  Australia: true,
+  Bahrain: true,
+  Estonia: true,
+  Kuwait: true,
+  Lithuania: true,
+  Malaysia: true,
+  Malta: true,
+  Moldova: true,
+  Montenegro: true,
+  Morocco: true,
+  New_Zealand: true,
+  Saudi_Arabia: true,
+  Serbia: true,
+  Singapore: true,
+  Turkey: true,
+  United_Arab_Emirates: true,
+  _generic: true,};
 
-export const flagUrl = (slug: string) => `/flags/${slug}.svg`;
+const photos = import.meta.glob("/src/assets/countries/*.jpg", { eager: true, import: "default" }) as Record<string, string>;
+export const photoUrl = (slug: string) => photos[`/src/assets/countries/${slug}.jpg`] ?? photos["/src/assets/countries/_generic.jpg"];
+
+export const flagUrl = (slug: string) => (slug in FLAGS ? `/flags/${slug}.svg` : "/flags/_generic.svg");
