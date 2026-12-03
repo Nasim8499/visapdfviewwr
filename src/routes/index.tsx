@@ -176,13 +176,14 @@ function Dashboard() {
 
       {/* Bottom nav */}
       <nav className="fixed inset-x-0 bottom-0 z-30 border-t bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur">
-        <div className="mx-auto grid max-w-md grid-cols-5 items-end px-2 pb-2 pt-1 text-[0.68rem]">
+        <div className="mx-auto grid max-w-md grid-cols-6 items-end px-2 pb-2 pt-1 text-[0.68rem]">
           {[
             { l: "Home", d: I.home },
             { l: "Countries", d: I.globe, active: true },
             { l: "New Applicant", d: I.plus, center: true },
             { l: "Documents", d: I.doc },
             { l: "Chat", d: I.chat },
+            { l: "Agent", d: I.chat },
           ].map((t) =>
             t.center ? (
               <Link key={t.l} to="/cases/new" className="flex flex-col items-center gap-1 text-muted-foreground">
@@ -192,8 +193,8 @@ function Dashboard() {
                 {t.l}
               </Link>
             ) : (
-              t.l === "Chat" ? (
-                <Link key={t.l} to="/chat" className="flex flex-col items-center gap-1 py-1 text-muted-foreground">
+              t.l === "Chat" || t.l === "Agent" ? (
+                <Link key={t.l} to={t.l === "Chat" ? "/chat" : "/connect"} className="flex flex-col items-center gap-1 py-1 text-muted-foreground">
                   <Icon d={t.d} className="h-6 w-6" />
                   {t.l}
                 </Link>

@@ -1,6 +1,7 @@
 import { createOpenAI } from "@ai-sdk/openai";
 import { streamText, type ModelMessage } from "ai";
 import { COUNTRIES, DOC_TYPES } from "@/lib/visa-data";
+import { resolveProvider } from "./ai-providers.server";
 
 const SYSTEM = `তুমি "ফার্স্ট ফ্লাই ভিসা সহকারী" — First Fly International-এর একজন অভিজ্ঞ ভিসা পরামর্শক।
 নিয়ম:
@@ -26,8 +27,8 @@ async function verifyUser(request: Request) {
 }
 
 export async function handleChat(request: Request) {
-  const apiKey = process.env.LOVABLE_API_KEY;
-  if (!apiKey) return new Response("AI কনফিগার করা নেই।", { status: 500 });
+  const ai = resolveProvider();
+  if (!ai) return new Response("AI কনফিগার করা নেই।", { status: 500 });
   const userId = await verifyUser(request);
   if (!userId) return new Response("লগইন প্রয়োজন।", { status: 401 });
   let messages: ModelMessage[];
@@ -43,26 +44,30 @@ export async function handleChat(request: Request) {
     return new Response("ভুল অনুরোধ।", { status: 400 });
   }
   const provider = createOpenAI({
-    baseURL: "https://ai.gateway.lovable.dev/v1",
-    apiKey,
-    headers: { "Lovable-API-Key": apiKey, "X-Lovable-AIG-SDK": "vercel-ai-sdk" },
+    baseURL: ai.baseURL,
+    apiKey: ai.apiKey,
+    ...(ai.id === "lovable" ? { headers: { "Lovable-API-Key": ai.apiKey, "X-Lovable-AIG-SDK": "vercel-ai-sdk" } } : {}),
   });
   let upstreamError: { status?: number; message?: string } | null = null;
   const result = streamText({
-    model: provider.responses("openai/gpt-6-astra"),
+    model: ai.mode === "responses" ? provider.responses(ai.model) : provider.chat(ai.model),
     system: SYSTEM,
     messages,
     abortSignal: request.signal,
     maxRetries: 0,
-    providerOptions: {
-      openai: {
-        forceReasoning: true,
-        reasoningEffort: "low",
-        reasoningSummary: "auto",
-        store: false,
-        include: ["reasoning.encrypted_content"],
-      },
-    },
+    ...(ai.id === "lovable"
+      ? {
+          providerOptions: {
+            openai: {
+              forceReasoning: true,
+              reasoningEffort: "low",
+              reasoningSummary: "auto",
+              store: false,
+              include: ["reasoning.encrypted_content"],
+            },
+          },
+        }
+      : {}),
     onError: ({ error }) => {
       const e = error as { statusCode?: number; message?: string };
       upstreamError = { status: e.statusCode, message: e.message };

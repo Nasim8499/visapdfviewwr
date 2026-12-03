@@ -11,9 +11,13 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as ApprovalsRouteImport } from './routes/approvals'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as ConnectRouteImport } from './routes/connect'
 import { Route as McpRouteImport } from './routes/mcp'
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
+import { Route as ApiApprovalsRouteImport } from './routes/api/approvals'
+import { Route as ApiBrowserPreviewRouteImport } from './routes/api/browser-preview'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as ApiLiveRouteImport } from './routes/api/live'
 import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
@@ -32,9 +36,19 @@ const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
   id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApprovalsRoute = ApprovalsRouteImport.update({
+  id: '/approvals',
+  path: '/approvals',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConnectRoute = ConnectRouteImport.update({
+  id: '/connect',
+  path: '/connect',
   getParentRoute: () => rootRouteImport,
 } as any)
 const McpRoute = McpRouteImport.update({
@@ -48,6 +62,16 @@ const Char91DotwellKnownChar93OauthProtectedResourceRoute =
     path: '/.well-known/oauth-protected-resource',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiApprovalsRoute = ApiApprovalsRouteImport.update({
+  id: '/api/approvals',
+  path: '/api/approvals',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiBrowserPreviewRoute = ApiBrowserPreviewRouteImport.update({
+  id: '/api/browser-preview',
+  path: '/api/browser-preview',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiChatRoute = ApiChatRouteImport.update({
   id: '/api/chat',
   path: '/api/chat',
@@ -93,9 +117,13 @@ const AuthenticatedChatThreadIdRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/approvals': typeof ApprovalsRoute
   '/auth': typeof AuthRoute
+  '/connect': typeof ConnectRoute
   '/mcp': typeof McpRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
+  '/api/approvals': typeof ApiApprovalsRoute
+  '/api/browser-preview': typeof ApiBrowserPreviewRoute
   '/api/chat': typeof ApiChatRoute
   '/api/live': typeof ApiLiveRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
@@ -107,9 +135,13 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/approvals': typeof ApprovalsRoute
   '/auth': typeof AuthRoute
+  '/connect': typeof ConnectRoute
   '/mcp': typeof McpRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
+  '/api/approvals': typeof ApiApprovalsRoute
+  '/api/browser-preview': typeof ApiBrowserPreviewRoute
   '/api/chat': typeof ApiChatRoute
   '/api/live': typeof ApiLiveRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
@@ -123,9 +155,13 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/approvals': typeof ApprovalsRoute
   '/auth': typeof AuthRoute
+  '/connect': typeof ConnectRoute
   '/mcp': typeof McpRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
+  '/api/approvals': typeof ApiApprovalsRoute
+  '/api/browser-preview': typeof ApiBrowserPreviewRoute
   '/api/chat': typeof ApiChatRoute
   '/api/live': typeof ApiLiveRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
@@ -139,9 +175,13 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/approvals'
     | '/auth'
+    | '/connect'
     | '/mcp'
     | '/.well-known/oauth-protected-resource'
+    | '/api/approvals'
+    | '/api/browser-preview'
     | '/api/chat'
     | '/api/live'
     | '/.lovable/oauth/consent'
@@ -153,9 +193,13 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/approvals'
     | '/auth'
+    | '/connect'
     | '/mcp'
     | '/.well-known/oauth-protected-resource'
+    | '/api/approvals'
+    | '/api/browser-preview'
     | '/api/chat'
     | '/api/live'
     | '/.lovable/oauth/consent'
@@ -168,9 +212,13 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/_authenticated'
+    | '/approvals'
     | '/auth'
+    | '/connect'
     | '/mcp'
     | '/.well-known/oauth-protected-resource'
+    | '/api/approvals'
+    | '/api/browser-preview'
     | '/api/chat'
     | '/api/live'
     | '/.lovable/oauth/consent'
@@ -184,9 +232,13 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  ApprovalsRoute: typeof ApprovalsRoute
   AuthRoute: typeof AuthRoute
+  ConnectRoute: typeof ConnectRoute
   McpRoute: typeof McpRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
+  ApiApprovalsRoute: typeof ApiApprovalsRoute
+  ApiBrowserPreviewRoute: typeof ApiBrowserPreviewRoute
   ApiChatRoute: typeof ApiChatRoute
   ApiLiveRoute: typeof ApiLiveRoute
   DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
@@ -208,11 +260,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/approvals': {
+      id: '/approvals'
+      path: '/approvals'
+      fullPath: '/approvals'
+      preLoaderRoute: typeof ApprovalsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/auth': {
       id: '/auth'
       path: '/auth'
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/connect': {
+      id: '/connect'
+      path: '/connect'
+      fullPath: '/connect'
+      preLoaderRoute: typeof ConnectRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/mcp': {
@@ -227,6 +293,20 @@ declare module '@tanstack/react-router' {
       path: '/.well-known/oauth-protected-resource'
       fullPath: '/.well-known/oauth-protected-resource'
       preLoaderRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/approvals': {
+      id: '/api/approvals'
+      path: '/api/approvals'
+      fullPath: '/api/approvals'
+      preLoaderRoute: typeof ApiApprovalsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/browser-preview': {
+      id: '/api/browser-preview'
+      path: '/api/browser-preview'
+      fullPath: '/api/browser-preview'
+      preLoaderRoute: typeof ApiBrowserPreviewRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/chat': {
@@ -310,10 +390,14 @@ const AuthenticatedRouteRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  ApprovalsRoute: ApprovalsRoute,
   AuthRoute: AuthRoute,
+  ConnectRoute: ConnectRoute,
   McpRoute: McpRoute,
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
+  ApiApprovalsRoute: ApiApprovalsRoute,
+  ApiBrowserPreviewRoute: ApiBrowserPreviewRoute,
   ApiChatRoute: ApiChatRoute,
   ApiLiveRoute: ApiLiveRoute,
   DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
