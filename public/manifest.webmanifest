@@ -1,0 +1,16 @@
+{
+  "name": "First Fly International — Visa Assistant",
+  "short_name": "First Fly",
+  "description": "Visa documents, country rules, AI visa assistant and application tracking.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f5f8fd",
+  "theme_color": "#f5f8fd",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }
+  ]
+}

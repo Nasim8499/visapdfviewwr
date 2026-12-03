@@ -10,6 +10,7 @@ import {
 } from "@/lib/visa-data";
 import { PdfViewer } from "@/components/PdfViewer";
 import { PremiumNav } from "@/components/PremiumNav";
+import { AppHeader } from "@/components/AppHeader";
 import { useLive } from "@/hooks/use-live";
 import { FormAutofill } from "@/components/FormAutofill";
 import { type VisaForm } from "@/lib/visa-forms";
@@ -85,37 +86,7 @@ function Dashboard() {
   return (
     <div className="min-h-screen bg-background pb-28">
       <div className="mx-auto w-full max-w-md">
-        {/* Header */}
-        <header className="lg-glass sticky top-0 z-30 mb-3 flex items-center gap-3 rounded-b-[26px] border-x-0 border-t-0 px-4 py-3 pt-[calc(env(safe-area-inset-top)+0.7rem)]">
-          <div className="flex flex-1 items-center gap-2">
-            <span className="gradient-blue grid h-12 w-12 place-items-center rounded-2xl text-card shadow-glow">
-              <Icon d={I.globe} className="h-7 w-7" />
-            </span>
-            <div className="leading-tight">
-              <p className="font-display text-2xl font-extrabold italic tracking-tight">
-                <span className="text-blue">First</span> <span className="text-gold">Fly</span>
-              </p>
-              <p className="text-[0.62rem] font-bold uppercase tracking-[0.2em] text-navy">International</p>
-              <p className="text-[0.62rem] text-muted-foreground">Your Visa, Our Priority</p>
-            </div>
-            <Link to="/cases/new" aria-label="New applicant" className="ml-auto grid h-10 w-10 place-items-center rounded-full bg-foreground/5 text-navy transition active:scale-90">
-              <Icon d={I.plus} className="h-5 w-5" />
-            </Link>
-            <Link to="/approvals" aria-label="Approvals" className="grid h-10 w-10 place-items-center rounded-full bg-foreground/5 text-navy transition active:scale-90">
-              <Icon d={I.bell} className="h-5 w-5" />
-            </Link>
-          </div>
-          <button className="relative grid h-11 w-11 place-items-center rounded-full text-navy" aria-label="Notifications">
-            <Icon d={I.bell} className="h-6 w-6" />
-            <span className="absolute right-1 top-0.5 grid h-5 w-5 place-items-center rounded-full bg-fail text-[0.65rem] font-bold text-card">3</span>
-          </button>
-          <button className="grid h-12 w-12 place-items-center rounded-full bg-muted text-navy" aria-label="Profile">
-            <Icon d={I.user} className="h-6 w-6" />
-          </button>
-          {isAdmin && (
-            <span className="gradient-blue rounded-full px-2.5 py-1 text-[0.6rem] font-extrabold tracking-wide text-card shadow-glow">ADMIN</span>
-          )}
-        </header>
+        <AppHeader brand admin={isAdmin} />
 
         {/* Search */}
         <div className="px-5 pt-4">
