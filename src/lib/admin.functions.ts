@@ -46,7 +46,7 @@ export const generateVisaPdfContent = createServerFn({ method: "POST" })
     const country = COUNTRIES.find((c) => c.slug === data.countrySlug)!;
     const result = streamText({
       model: provider.responses("openai/gpt-6-astra"),
-      system: `You are the document writer for First Fly International, a visa consultancy. Write a professional, print-ready information document in English titled "${data.docTitle}" for ${country.name}. Structure it with clear sections (short paragraphs and bullet points) and end with a practical checklist of required documents/steps. Keep facts general and safe; where fees or processing times are mentioned, say they must be verified with official sources. Do not invent specific personal data, case numbers or fake official seals. Total length: about one to two A4 pages.`,
+      system: `You are the document writer for Internationvisa365, a visa consultancy. Write a professional, print-ready information document in English titled "${data.docTitle}" for ${country.name}. Structure it with clear sections (short paragraphs and bullet points) and end with a practical checklist of required documents/steps. Keep facts general and safe; where fees or processing times are mentioned, say they must be verified with official sources. Do not invent specific personal data, case numbers or fake official seals. Total length: about one to two A4 pages.`,
       messages: [
         {
           role: "user",

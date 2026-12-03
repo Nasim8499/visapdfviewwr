@@ -16,7 +16,7 @@ export function buildVisaPdf(content: PdfContent, countryName: string): Blob {
   const footer = () => {
     doc.setFontSize(8);
     doc.setTextColor(...GRAY);
-    doc.text("First Fly International — Your Visa, Our Priority · Verify fees and processing times with official sources.", M, H - 24);
+    doc.text("Internationvisa365 — Your Visa, Our Priority · Verify fees and processing times with official sources.", M, H - 24);
   };
 
   const ensure = (need: number) => {
@@ -35,7 +35,7 @@ export function buildVisaPdf(content: PdfContent, countryName: string): Blob {
   doc.setTextColor(255, 255, 255);
   doc.setFont("helvetica", "bold");
   doc.setFontSize(15);
-  doc.text("First Fly International", M, 38);
+  doc.text("Internationvisa365", M, 38);
   doc.setFont("helvetica", "normal");
   doc.setFontSize(9);
   doc.text(`${countryName} · ${new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" })}`, M, 56);

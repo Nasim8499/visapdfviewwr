@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useLive } from "@/hooks/use-live";
 
 const titles: Record<string, string> = {
-  "/": "First Fly International",
+  "/": "Internationvisa365",
   "/agent": "AI Visa Agent",
   "/pricing": "Visa Pricing",
   "/approvals": "Approvals",
@@ -41,7 +41,7 @@ type Props = { title?: string; subtitle?: string; back?: string; brand?: boolean
 
 export function AppHeader({ title, subtitle, back, brand, admin }: Props) {
   const path = useRouterState({ select: (s) => s.location.pathname });
-  const label = title ?? titles[path] ?? "First Fly International";
+  const label = title ?? titles[path] ?? "Internationvisa365";
 
   return (
     <header className="lg-glass sticky top-0 z-30 rounded-b-[26px] border-x-0 border-t-0 px-4 pb-3 pt-[calc(env(safe-area-inset-top)+0.65rem)]">
@@ -63,16 +63,15 @@ export function AppHeader({ title, subtitle, back, brand, admin }: Props) {
         <div className="min-w-0 flex-1">
           {brand ? (
             <>
-              <p className="font-display text-[1.05rem] font-extrabold leading-none tracking-tight text-navy">
-                First Fly
-                <span className="ml-1 align-middle text-[0.58rem] font-bold uppercase tracking-[0.22em] text-muted-foreground">Intl</span>
+              <p className="font-display text-[1.02rem] font-extrabold leading-none tracking-tight text-navy">
+                <span className="text-blue">Internation</span><span className="text-gold">visa365</span>
               </p>
               <p className="mt-1 truncate text-[0.66rem] text-muted-foreground">{subtitle ?? "Your Visa, Our Priority"}</p>
             </>
           ) : (
             <>
               <p className="truncate text-[0.95rem] font-extrabold leading-tight text-navy">{label}</p>
-              <p className="mt-0.5 truncate text-[0.66rem] text-muted-foreground">{subtitle ?? "First Fly International"}</p>
+              <p className="mt-0.5 truncate text-[0.66rem] text-muted-foreground">{subtitle ?? "Internationvisa365"}</p>
             </>
           )}
         </div>

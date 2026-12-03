@@ -82,7 +82,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "apple-mobile-web-app-capable", content: "yes" },
       { name: "mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-status-bar-style", content: "default" },
-      { name: "apple-mobile-web-app-title", content: "First Fly" },
+      { name: "apple-mobile-web-app-title", content: "Internationvisa365" },
       { name: "format-detection", content: "telephone=no" },
       { name: "theme-color", content: "#f5f8fd" },
       { title: "Visa PDF Dashboard — Preview & Download" },

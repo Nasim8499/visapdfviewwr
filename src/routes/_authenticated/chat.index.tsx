@@ -6,9 +6,9 @@ import { useLive } from "@/hooks/use-live";
 export const Route = createFileRoute("/_authenticated/chat/")({
   head: () => ({
     meta: [
-      { title: "চ্যাট ইতিহাস — First Fly ভিসা সহকারী" },
+      { title: "চ্যাট ইতিহাস — Internationvisa365 ভিসা সহকারী" },
       { name: "description", content: "আপনার আগের ভিসা সহকারী কথোপকথনগুলো দেখুন ও আবার শুরু করুন।" },
-      { property: "og:title", content: "চ্যাট ইতিহাস — First Fly International" },
+      { property: "og:title", content: "চ্যাট ইতিহাস — Internationvisa365" },
       { property: "og:description", content: "সংরক্ষিত ভিসা চ্যাটগুলো এক জায়গায়।" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

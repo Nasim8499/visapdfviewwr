@@ -10,9 +10,9 @@ export const Route = createFileRoute("/auth")({
   validateSearch: (s: Record<string, unknown>) => ({ next: typeof s.next === "string" ? s.next : undefined }),
   head: () => ({
     meta: [
-      { title: "লগইন — First Fly ভিসা সহকারী" },
+      { title: "লগইন — Internationvisa365 ভিসা সহকারী" },
       { name: "description", content: "আপনার ভিসা চ্যাট ইতিহাস সংরক্ষণ করতে লগইন করুন।" },
-      { property: "og:title", content: "লগইন — First Fly International" },
+      { property: "og:title", content: "লগইন — Internationvisa365" },
       { property: "og:description", content: "চ্যাট ইতিহাস দেখতে ও সংরক্ষণ করতে লগইন করুন।" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

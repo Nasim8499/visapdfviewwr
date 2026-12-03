@@ -9,9 +9,9 @@ import { COUNTRIES } from "@/lib/visa-data";
 export const Route = createFileRoute("/_authenticated/cases/new")({
   head: () => ({
     meta: [
-      { title: "New Applicant Case — First Fly International" },
+      { title: "New Applicant Case — Internationvisa365" },
       { name: "description", content: "Open a new visa applicant case." },
-      { property: "og:title", content: "New Applicant Case — First Fly International" },
+      { property: "og:title", content: "New Applicant Case — Internationvisa365" },
       { property: "og:description", content: "Create a case to track documents and visa progress." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

@@ -10,9 +10,9 @@ import { COUNTRIES } from "@/lib/visa-data";
 export const Route = createFileRoute("/_authenticated/pricing")({
   head: () => ({
     meta: [
-      { title: "Visa pricing — First Fly International" },
+      { title: "Visa pricing — Internationvisa365" },
       { name: "description", content: "Country-wise visa service fees, set by the agency. Payment needs admin approval before anything is charged." },
-      { property: "og:title", content: "Visa pricing — First Fly International" },
+      { property: "og:title", content: "Visa pricing — Internationvisa365" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],

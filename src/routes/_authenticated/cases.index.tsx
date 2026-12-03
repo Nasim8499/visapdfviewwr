@@ -7,9 +7,9 @@ import { flagUrl } from "@/lib/visa-data";
 export const Route = createFileRoute("/_authenticated/cases/")({
   head: () => ({
     meta: [
-      { title: "Applicant Cases — First Fly International" },
+      { title: "Applicant Cases — Internationvisa365" },
       { name: "description", content: "Search and filter visa applicant cases by name, visa type and status." },
-      { property: "og:title", content: "Applicant Cases — First Fly International" },
+      { property: "og:title", content: "Applicant Cases — Internationvisa365" },
       { property: "og:description", content: "Track every visa applicant case at a glance." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

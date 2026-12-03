@@ -12,7 +12,7 @@ export function downloadCaseSummary(c: CaseRow, docs: Doc[]) {
   pdf.setTextColor(255, 255, 255);
   pdf.setFont("helvetica", "bold");
   pdf.setFontSize(18);
-  pdf.text("First Fly International", 14, 13);
+  pdf.text("Internationvisa365", 14, 13);
   pdf.setFontSize(10);
   pdf.setFont("helvetica", "normal");
   pdf.text("Applicant Case Summary", 14, 20);

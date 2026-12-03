@@ -17,9 +17,9 @@ export const Route = createFileRoute("/.lovable/oauth/consent")({
   }),
   head: () => ({
     meta: [
-      { title: "Connect an assistant — First Fly International" },
+      { title: "Connect an assistant — Internationvisa365" },
       { name: "description", content: "Approve an AI assistant to access your visa cases." },
-      { property: "og:title", content: "Connect an assistant — First Fly International" },
+      { property: "og:title", content: "Connect an assistant — Internationvisa365" },
       { property: "og:description", content: "Approve an AI assistant to access your visa cases." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

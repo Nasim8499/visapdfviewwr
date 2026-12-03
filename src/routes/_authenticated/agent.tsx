@@ -8,9 +8,9 @@ import { supabase } from "@/integrations/supabase/client";
 export const Route = createFileRoute("/_authenticated/agent")({
   head: () => ({
     meta: [
-      { title: "AI Visa Agent — First Fly International" },
-      { name: "description", content: "Ask anything about visas, documents, forms and application steps. Live answers from the First Fly visa agent." },
-      { property: "og:title", content: "AI Visa Agent — First Fly International" },
+      { title: "AI Visa Agent — Internationvisa365" },
+      { name: "description", content: "Ask anything about visas, documents, forms and application steps. Live answers from the Internationvisa365 visa agent." },
+      { property: "og:title", content: "AI Visa Agent — Internationvisa365" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -79,7 +79,7 @@ function AgentPage() {
       <main className="mx-auto w-full max-w-md px-4 pt-4">
         {messages.length === 0 && (
           <section className="glass rounded-3xl p-5">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-blue">First Fly agent</p>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-blue">Internationvisa365 agent</p>
             <h1 className="mt-2 text-[1.5rem] font-extrabold leading-tight text-navy">Ask about any visa, form or document</h1>
             <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
               Country rules, required papers, official forms and application steps. Anything that leaves this app needs your approval first.

@@ -7,9 +7,9 @@ import { COUNTRIES, DOC_TYPES, type Country, type DocType, flagUrl } from "@/lib
 export const Route = createFileRoute("/_authenticated/chat/$threadId")({
   head: () => ({
     meta: [
-      { title: "ভিসা সহকারী চ্যাট — First Fly International" },
-      { name: "description", content: "বাংলায় ভিসা পরামর্শ, দেশভিত্তিক ডকুমেন্ট প্রিভিউ ও ডাউনলোড — First Fly AI ভিসা সহকারী।" },
-      { property: "og:title", content: "First Fly ভিসা সহকারী চ্যাট" },
+      { title: "ভিসা সহকারী চ্যাট — Internationvisa365" },
+      { name: "description", content: "বাংলায় ভিসা পরামর্শ, দেশভিত্তিক ডকুমেন্ট প্রিভিউ ও ডাউনলোড — Internationvisa365 AI ভিসা সহকারী।" },
+      { property: "og:title", content: "Internationvisa365 ভিসা সহকারী চ্যাট" },
       { property: "og:description", content: "১৫টি দেশের ভিসা তথ্য ও ১০৫টি PDF ডকুমেন্ট চ্যাটেই দেখুন।" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

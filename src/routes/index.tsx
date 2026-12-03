@@ -29,13 +29,13 @@ import globeImg from "@/assets/hero-globe.png";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "First Fly International — Visa Countries & Documents" },
+      { title: "Internationvisa365 — Visa Countries & Documents" },
       {
         name: "description",
         content:
-          "First Fly International: explore visa countries, preview and download application receipts, employment agreements, visa pages and more for 15 countries.",
+          "Internationvisa365: explore visa countries, preview and download application receipts, employment agreements, visa pages and more for 15 countries.",
       },
-      { property: "og:title", content: "First Fly International — Your Visa, Our Priority" },
+      { property: "og:title", content: "Internationvisa365 — Your Visa, Our Priority" },
       {
         property: "og:description",
         content: "Preview and download 7 visa documents per country across 15 destinations.",
