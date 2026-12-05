@@ -163,7 +163,7 @@ function Dashboard() {
 
 function CountrySheet({ country, onClose }: { country: Country; onClose: () => void }) {
   const { version, connected } = useLive();
-  const [view, setView] = useState<{ url: string; title: string } | null>(null);
+  const [view, setView] = useState<{ url: string; title: string; code?: string; pages?: number; fillable?: boolean; kind?: "official" | "agency" } | null>(null);
   const [fill, setFill] = useState<VisaForm | null>(null);
   const forms = formsForCountry(country.slug);
   const { isAdmin } = useRole();
@@ -225,21 +225,22 @@ function CountrySheet({ country, onClose }: { country: Country; onClose: () => v
         <div className="px-5 pt-5">
             {forms.length > 0 && (
               <div className="mb-5">
-                <h3 className="mb-2 text-sm font-extrabold text-navy">Official application forms ({forms.length})</h3>
+                <h3 className="mb-2 text-sm font-extrabold text-navy">Application forms ({forms.length})</h3>
                 <ul className="space-y-2.5">
                   {forms.map((f) => (
                     <li key={f.file} className="flex items-center gap-3 rounded-2xl border bg-card p-3 shadow-soft">
-                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-muted text-blue">
+                      <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ${f.kind === "agency" ? "bg-gold/15 text-navy" : "bg-muted text-blue"}`}>
                         <Icon d={I.doc} />
                       </span>
                       <div className="min-w-0 flex-1">
-                        <p className="text-sm font-semibold leading-snug text-navy">Form {f.code}</p>
+                        <p className="truncate text-sm font-semibold leading-snug text-navy">{f.name ?? `Form ${f.code}`}</p>
                         <p className="truncate text-[0.68rem] text-muted-foreground">
-                          {f.pages} pages{f.fillable ? ` | fillable, ${f.fields} fields` : " | print and sign"}
+                          {f.kind === "agency" ? "Agency form" : `Official · ${f.code}`} · {f.pages} pages
+                          {f.fillable ? ` · fillable, ${f.fields} fields` : " · print and sign"}
                         </p>
                       </div>
                       <button
-                        onClick={() => setView({ url: f.url, title: `Form ${f.code} - ${country.name}` })}
+                        onClick={() => setView({ url: f.url, title: f.name ?? `Form ${f.code}`, code: f.code, pages: f.pages, fillable: f.fillable, kind: f.kind ?? "official" })}
                         aria-label={`Preview form ${f.code}`}
                         className="grid h-9 w-9 place-items-center rounded-full bg-muted text-navy"
                       >
@@ -265,14 +266,33 @@ function CountrySheet({ country, onClose }: { country: Country; onClose: () => v
             )}
           </div>
         {view && (
-          <div className="fixed inset-0 z-50 flex flex-col bg-card" role="dialog" aria-modal="true" aria-label={view.title}>
-            <div className="flex items-center gap-3 border-b px-4 py-3 pt-[calc(env(safe-area-inset-top)+0.75rem)]">
-              <p className="min-w-0 flex-1 truncate text-sm font-bold text-navy">{view.title}</p>
-              <button onClick={() => setView(null)} className="grid h-9 w-9 place-items-center rounded-full bg-muted text-navy" aria-label="Close preview">
-                <Icon d={I.x} className="h-4 w-4" />
-              </button>
+          <div className="fixed inset-0 z-50 flex flex-col bg-viewer" role="dialog" aria-modal="true" aria-label={view.title}>
+            <div className="lg-glass rounded-b-[26px] border-x-0 border-t-0 px-4 pb-3 pt-[calc(env(safe-area-inset-top)+0.7rem)]">
+              <div className="flex items-center gap-3">
+                <span className="gradient-blue grid h-10 w-10 shrink-0 place-items-center rounded-[14px] text-card shadow-glow">
+                  <Icon d={I.doc} className="h-5 w-5" />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm font-extrabold leading-tight text-navy">{view.title}</p>
+                  <p className="truncate text-[0.66rem] text-muted-foreground">
+                    {view.kind === "agency" ? "Agency form" : `Official form ${view.code}`} · {view.pages} pages
+                    {view.fillable ? " · fillable" : " · print and sign"}
+                  </p>
+                </div>
+                <a href={view.url} download aria-label="Download this form" className="grid h-10 w-10 place-items-center rounded-full bg-navy/[0.06] text-navy transition active:scale-90">
+                  <Icon d={I.dl} className="h-4 w-4" />
+                </a>
+                <button onClick={() => setView(null)} className="grid h-10 w-10 place-items-center rounded-full bg-navy text-card transition active:scale-90" aria-label="Close preview">
+                  <Icon d={I.x} className="h-4 w-4" />
+                </button>
+              </div>
             </div>
-            <div className="relative flex-1 overflow-hidden bg-viewer"><PdfViewer url={view.url} /></div>
+            <div className="relative flex-1 overflow-hidden"><PdfViewer url={view.url} /></div>
+            <div className="lg-glass rounded-t-[22px] border-x-0 border-b-0 px-4 py-2 pb-[calc(env(safe-area-inset-bottom)+0.5rem)]">
+              <p className="text-center text-[0.62rem] text-muted-foreground">
+                {view.kind === "agency" ? "Internationvisa365 agency form — not a government document" : "Official form — confirm the current version on the government portal"}
+              </p>
+            </div>
           </div>
         )}
         {fill && <FormAutofill form={fill} countryName={country.name} onClose={() => setFill(null)} />}
