@@ -77,9 +77,8 @@ function Dashboard() {
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return COUNTRIES;
-    const docHit = DOC_TYPES.some((d) => d.label.toLowerCase().includes(q));
     return COUNTRIES.filter(
-      (c) => docHit || c.name.toLowerCase().includes(q) || c.region.toLowerCase().includes(q),
+      (c) => c.name.toLowerCase().includes(q) || c.region.toLowerCase().includes(q),
     );
   }, [query]);
 
@@ -141,7 +140,7 @@ function Dashboard() {
                   </span>
                 </div>
                 <p className="mt-1 flex items-center gap-1.5 text-xs text-muted-foreground">
-                  <Icon d={I.doc} className="h-3.5 w-3.5" /> {DOC_TYPES.length} Documents
+                  <Icon d={I.doc} className="h-3.5 w-3.5" /> {formsForCountry(c.slug).length} Application forms
                 </p>
               </div>
             </button>
@@ -219,7 +218,7 @@ function CountrySheet({ country, onClose }: { country: Country; onClose: () => v
             <img src={flagUrl(country.slug)} alt="" className="h-12 w-12 rounded-full border-[3px] border-card object-cover shadow-soft" />
             <div>
               <h2 className="text-2xl font-extrabold text-navy">{country.name}</h2>
-              <p className="text-xs text-muted-foreground">{country.region} · {forms.length + (extra?.length ?? 0)} files{connected ? " · live" : ""}</p>
+              <p className="text-xs text-muted-foreground">{country.region} · {forms.length} application forms{connected ? " · live" : ""}</p>
             </div>
           </div>
         </div>
@@ -259,42 +258,10 @@ function CountrySheet({ country, onClose }: { country: Country; onClose: () => v
                 </ul>
               </div>
             )}
-            <h3 className="mb-2 text-sm font-extrabold text-navy">Country documents{extra ? ` (${extra.length})` : ""}</h3>
-            {extra && extra.length === 0 && !isAdmin && (
+            {forms.length === 0 && (
               <p className="rounded-2xl border border-dashed bg-card px-4 py-6 text-center text-xs text-muted-foreground">
-                No documents uploaded for {country.name} yet. Country files will appear here as soon as they are added.
+                {country.name} forms are not added yet.
               </p>
-            )}
-            {addErr && <p className="mb-2 rounded-lg bg-fail/10 px-3 py-2 text-xs text-fail">{addErr}</p>}
-            <ul className="space-y-2.5">
-              {(extra ?? []).map((d) => (
-                <li key={d.id} className="flex items-center gap-3 rounded-2xl border bg-card p-3 shadow-soft">
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-muted text-blue">
-                    <Icon d={I.doc} />
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <p className="text-sm font-semibold leading-snug text-navy">{d.title}</p>
-                    <p className="truncate text-[0.68rem] text-muted-foreground">{d.file_name}</p>
-                  </div>
-                  <button onClick={() => previewDoc(d)} aria-label={`Preview ${d.title}`} className="grid h-9 w-9 place-items-center rounded-full bg-muted text-navy">
-                    <Icon d={I.eye} className="h-4 w-4" />
-                  </button>
-                  <button onClick={() => downloadCountryDoc(d)} aria-label={`Download ${d.title}`} className="gradient-blue grid h-9 w-9 place-items-center rounded-full text-card shadow-glow">
-                    <Icon d={I.dl} className="h-4 w-4" />
-                  </button>
-                  {isAdmin && (
-                    <button onClick={() => removeDoc(d)} aria-label={`Delete ${d.title}`} className="grid h-9 w-9 place-items-center rounded-full bg-fail/10 text-fail">
-                      <Icon d={I.x} className="h-4 w-4" />
-                    </button>
-                  )}
-                </li>
-              ))}
-            </ul>
-            {isAdmin && (
-              <label className={`mt-2.5 flex cursor-pointer items-center justify-center gap-2 rounded-2xl border border-dashed border-blue bg-card py-3 text-sm font-bold text-blue ${adding ? "opacity-60" : ""}`}>
-                <Icon d={I.plus} className="h-4 w-4" /> {adding ? "আপলোড হচ্ছে..." : "Add PDF (admin)"}
-                <input type="file" accept="application/pdf" className="sr-only" disabled={adding} onChange={(e) => { addPdf(e.target.files?.[0]); e.target.value = ""; }} />
-              </label>
             )}
           </div>
         {view && (
