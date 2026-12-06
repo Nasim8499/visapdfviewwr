@@ -105,7 +105,10 @@
                 "Moldova",
                 "Montenegro",
                 "Morocco",
-                "New_Zealand"
+                "New_Zealand",
+                "Belarus",
+                "Fiji",
+                "Russia"
               ],
               "description": "Destination country slug."
             },
@@ -144,8 +147,8 @@
       },
       {
         "name": "list_visa_documents",
-        "title": "List visa PDF templates",
-        "description": "List the visa PDF documents available per destination country, with their download paths on this site.",
+        "title": "List official visa application forms",
+        "description": "List the official visa application form PDFs attached to each destination country, with page counts, whether they are fillable and their download path on this site.",
         "annotations": {
           "readOnlyHint": true,
           "idempotentHint": true,
@@ -156,10 +159,67 @@
           "type": "object",
           "properties": {
             "country": {
-              "description": "Country name or slug to filter, e.g. Malaysia.",
+              "description": "Country name or slug to filter, e.g. Australia.",
               "type": "string"
             }
           },
+          "additionalProperties": false
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "list_countries",
+        "title": "List destination countries",
+        "description": "List destination countries with the visa types supported, the required document set and how many official forms are attached.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "country": {
+              "description": "Country name or slug to filter, e.g. New_Zealand.",
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "verify_visa_document",
+        "title": "Check a visa document against country rules",
+        "description": "Screen the text of a passport, bank statement, invitation or other visa document against the built-in rules for a destination country and report which requirements look covered, weak or missing.",
+        "annotations": {
+          "readOnlyHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {
+            "country": {
+              "type": "string",
+              "description": "Destination country slug, e.g. Australia, New_Zealand, Serbia."
+            },
+            "text": {
+              "type": "string",
+              "minLength": 20,
+              "maxLength": 20000,
+              "description": "Extracted text of the document to screen."
+            },
+            "visaType": {
+              "description": "Visa category if known, e.g. Visitor visa.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "country",
+            "text"
+          ],
           "additionalProperties": false
         },
         "outputSchema": null
