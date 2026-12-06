@@ -35,7 +35,7 @@ export const Route = createFileRoute("/api/live")({
               if (closed) break;
               try {
                 const rows = await sql.query(
-                  "select id, entity, action, entity_id, user_id, payload, created_at from visapdf.change_log where id > $1 order by id asc limit 50",
+                  "select id, entity, action, created_at from visapdf.change_log where id > $1 order by id asc limit 50",
                   [lastId],
                 );
                 if (rows.length) {

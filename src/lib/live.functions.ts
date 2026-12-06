@@ -1,3 +1,5 @@
+import type { SupabaseClient } from "@supabase/supabase-js";
+import type { Database } from "@/integrations/supabase/types";
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { db, hasNeon, logChange } from "./neon.server";
@@ -23,6 +25,11 @@ export type LiveDoc = {
   created_at: string;
 };
 
+async function assertAdmin(context: { supabase: SupabaseClient<Database>; userId: string }) {
+  const { data, error } = await context.supabase.rpc("has_role", { _user_id: context.userId, _role: "admin" });
+  if (error || data !== true) throw new Error("Only admins can change country documents.");
+}
+
 export const liveStatus = createServerFn({ method: "GET" }).handler(async () => ({ neon: hasNeon }));
 
 export const listCountryDocs = createServerFn({ method: "POST" })
@@ -46,6 +53,7 @@ export const addCountryDoc = createServerFn({ method: "POST" })
     fileName: data?.fileName ? String(data.fileName).slice(0, 200) : null,
   }))
   .handler(async ({ data, context }) => {
+    await assertAdmin(context);
     if (!hasNeon) throw new Error("Database not connected yet.");
     if (!data.slug || !data.title) throw new Error("Country and title are required.");
     const sql = db();
@@ -61,6 +69,7 @@ export const removeCountryDoc = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((data: { id: string }) => ({ id: String(data?.id || "") }))
   .handler(async ({ data, context }) => {
+    await assertAdmin(context);
     if (!hasNeon || !data.id) throw new Error("Nothing to remove.");
     const sql = db();
     await sql.query("delete from visapdf.country_documents where id = $1", [data.id]);
