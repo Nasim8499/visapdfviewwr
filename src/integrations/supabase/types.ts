@@ -22,7 +22,7 @@ export type Database = {
           created_at: string
           date_of_birth: string | null
           decision_expected_on: string | null
-          history: Json
+          history: NonNullable<Json>
           id: string
           nationality: string | null
           notes: string | null
@@ -33,6 +33,7 @@ export type Database = {
           user_id: string
           visa_type: string
         }
+        ComputedFields: never
         Insert: {
           applicant_name: string
           biometrics_on?: string | null
@@ -40,7 +41,7 @@ export type Database = {
           created_at?: string
           date_of_birth?: string | null
           decision_expected_on?: string | null
-          history?: Json
+          history?: NonNullable<Json>
           id?: string
           nationality?: string | null
           notes?: string | null
@@ -58,7 +59,7 @@ export type Database = {
           created_at?: string
           date_of_birth?: string | null
           decision_expected_on?: string | null
-          history?: Json
+          history?: NonNullable<Json>
           id?: string
           nationality?: string | null
           notes?: string | null
@@ -84,6 +85,7 @@ export type Database = {
           storage_path: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           analysis?: Json | null
           analysis_status?: string
@@ -127,6 +129,7 @@ export type Database = {
           thread_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
@@ -161,6 +164,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -187,6 +191,7 @@ export type Database = {
           title: string
           uploaded_by: string
         }
+        ComputedFields: never
         Insert: {
           country_slug: string
           created_at?: string
@@ -213,6 +218,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
