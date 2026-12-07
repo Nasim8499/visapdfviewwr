@@ -20,6 +20,7 @@ export const OFFICIAL_FORMS: OfficialForm[] = [
   { country: "Australia", code: "1415", file: "au_1415.pdf", url: "/docs/australia/au_1415.pdf", pages: 14, fillable: true, fields: 248, kind: "official" },
   { country: "Bahrain", code: "ATTACHMENT_GUIDE", file: "bh_attachment_guide.pdf", url: "/docs/bahrain/bh_attachment_guide.pdf", pages: 2, fillable: false, fields: 0, kind: "official" },
   { country: "Belarus", code: "VISA", file: "by_visa.pdf", url: "/docs/belarus/by_visa.pdf", pages: 2, fillable: true, fields: 60, kind: "official" },
+  { country: "Fiji", code: "IMM-WP", name: "Application for a Permit to Work (Form IMM-WP, with Police Report and Medical Report Form)", file: "fj_work_permit_imm_wp.pdf", url: "/docs/fiji/fj_work_permit_imm_wp.pdf", pages: 9, fillable: true, fields: 158, kind: "official" },
   { country: "Fiji", code: "POLICE_CLEARANCE", file: "fj_police_clearance.pdf", url: "/docs/fiji/fj_police_clearance.pdf", pages: 1, fillable: false, fields: 0, kind: "official" },
   { country: "Fiji", code: "VISITOR", file: "fj_visitor.pdf", url: "/docs/fiji/fj_visitor.pdf", pages: 2, fillable: false, fields: 0, kind: "official" },
   { country: "Moldova", code: "HOST_INVITATION", file: "md_host_invitation.pdf", url: "/docs/moldova/md_host_invitation.pdf", pages: 1, fillable: false, fields: 0, kind: "official" },
