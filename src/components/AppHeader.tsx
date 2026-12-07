@@ -1,5 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { ArrowLeft, Globe2, Plus, ShieldCheck } from "lucide-react";
+import { ArrowLeft, Globe2, Plus, ShieldCheck, Sparkles } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useLive } from "@/hooks/use-live";
 
@@ -76,6 +76,13 @@ export function AppHeader({ title, subtitle, back, brand, admin }: Props) {
           )}
         </div>
 
+        <a
+          href="/pdf-studio365.html"
+          className="inline-flex items-center gap-1.5 rounded-full bg-navy px-3 py-1.5 text-[0.68rem] font-bold text-card transition active:scale-95"
+          aria-label="Open the document studio"
+        >
+          <Sparkles size={13} /> Studio
+        </a>
         <LivePill />
         {admin && (
           <span className="rounded-full bg-navy px-2 py-1 text-[0.55rem] font-extrabold tracking-[0.14em] text-card">ADMIN</span>

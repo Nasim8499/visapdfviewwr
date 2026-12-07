@@ -24,6 +24,7 @@ import { Route as ApiBrowserTaskRouteImport } from './routes/api/browser-task'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as ApiLiveRouteImport } from './routes/api/live'
 import { Route as ApiPricesRouteImport } from './routes/api/prices'
+import { Route as ApiStudioAiRouteImport } from './routes/api/studio-ai'
 import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
 import { Route as AuthenticatedCasesIndexRouteImport } from './routes/_authenticated/cases.index'
 import { Route as AuthenticatedCasesCaseIdRouteImport } from './routes/_authenticated/cases.$caseId'
@@ -106,6 +107,11 @@ const ApiPricesRoute = ApiPricesRouteImport.update({
   path: '/api/prices',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiStudioAiRoute = ApiStudioAiRouteImport.update({
+  id: '/api/studio-ai',
+  path: '/api/studio-ai',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DotlovableOauthConsentRoute = DotlovableOauthConsentRouteImport.update({
   id: '/.lovable/oauth/consent',
   path: '/.lovable/oauth/consent',
@@ -154,6 +160,7 @@ export interface FileRoutesByFullPath {
   '/api/chat': typeof ApiChatRoute
   '/api/live': typeof ApiLiveRoute
   '/api/prices': typeof ApiPricesRoute
+  '/api/studio-ai': typeof ApiStudioAiRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/cases/$caseId': typeof AuthenticatedCasesCaseIdRoute
   '/cases/new': typeof AuthenticatedCasesNewRoute
@@ -176,6 +183,7 @@ export interface FileRoutesByTo {
   '/api/chat': typeof ApiChatRoute
   '/api/live': typeof ApiLiveRoute
   '/api/prices': typeof ApiPricesRoute
+  '/api/studio-ai': typeof ApiStudioAiRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/cases/$caseId': typeof AuthenticatedCasesCaseIdRoute
   '/cases/new': typeof AuthenticatedCasesNewRoute
@@ -200,6 +208,7 @@ export interface FileRoutesById {
   '/api/chat': typeof ApiChatRoute
   '/api/live': typeof ApiLiveRoute
   '/api/prices': typeof ApiPricesRoute
+  '/api/studio-ai': typeof ApiStudioAiRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/_authenticated/cases/$caseId': typeof AuthenticatedCasesCaseIdRoute
   '/_authenticated/cases/new': typeof AuthenticatedCasesNewRoute
@@ -224,6 +233,7 @@ export interface FileRouteTypes {
     | '/api/chat'
     | '/api/live'
     | '/api/prices'
+    | '/api/studio-ai'
     | '/.lovable/oauth/consent'
     | '/cases/$caseId'
     | '/cases/new'
@@ -246,6 +256,7 @@ export interface FileRouteTypes {
     | '/api/chat'
     | '/api/live'
     | '/api/prices'
+    | '/api/studio-ai'
     | '/.lovable/oauth/consent'
     | '/cases/$caseId'
     | '/cases/new'
@@ -269,6 +280,7 @@ export interface FileRouteTypes {
     | '/api/chat'
     | '/api/live'
     | '/api/prices'
+    | '/api/studio-ai'
     | '/.lovable/oauth/consent'
     | '/_authenticated/cases/$caseId'
     | '/_authenticated/cases/new'
@@ -291,6 +303,7 @@ export interface RootRouteChildren {
   ApiChatRoute: typeof ApiChatRoute
   ApiLiveRoute: typeof ApiLiveRoute
   ApiPricesRoute: typeof ApiPricesRoute
+  ApiStudioAiRoute: typeof ApiStudioAiRoute
   DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
 }
 
@@ -401,6 +414,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPricesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/studio-ai': {
+      id: '/api/studio-ai'
+      path: '/api/studio-ai'
+      fullPath: '/api/studio-ai'
+      preLoaderRoute: typeof ApiStudioAiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/.lovable/oauth/consent': {
       id: '/.lovable/oauth/consent'
       path: '/.lovable/oauth/consent'
@@ -484,6 +504,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiChatRoute: ApiChatRoute,
   ApiLiveRoute: ApiLiveRoute,
   ApiPricesRoute: ApiPricesRoute,
+  ApiStudioAiRoute: ApiStudioAiRoute,
   DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
 }
 export const routeTree = rootRouteImport
